@@ -3,26 +3,29 @@ import pandas as pd
 
 URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 
-params = {
+PARAMS = {
     "latitude": 18.7969,
     "longitude": 98.9831,
     "hourly": "pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,ozone",
     "past_days": 7,
-    "timezone": "Asia/Bangkok"
+    "timezone": "Asia/Bangkok",
 }
 
-# 1) เรียก API
-response = requests.get(URL, params=params, timeout=30)
 
-# 2) ถ้า status_code ไม่ใช่ 200 ให้ print ข้อความแล้วหยุด
-if response.status_code != 200:
-    print(f"Error: {response.status_code}", response.text)
-    exit()
-hourly_data = response.json()["hourly"]
+def extract():
+    """ดึงข้อมูลคุณภาพอากาศจาก Open-Meteo แล้วคืนค่าเป็น DataFrame"""
+    response = requests.get(URL, params=PARAMS, timeout=30)
 
-# 3) เอา response.json()["hourly"] ไปสร้าง DataFrame
-df = pd.DataFrame(hourly_data)
+    if response.status_code != 200:
+        raise SystemExit(f"Error: {response.status_code} {response.text}")
 
-# 4) แสดงผล
-print(df.head())
-print(len(df))
+    df = pd.DataFrame(response.json()["hourly"])
+    df["time"] = pd.to_datetime(df["time"])
+    return df
+
+
+if __name__ == "__main__":
+    df = extract()
+    print(df.head())
+    print(len(df))
+    print(df.isna().sum())
