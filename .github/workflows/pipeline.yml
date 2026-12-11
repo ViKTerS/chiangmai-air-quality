@@ -20,11 +20,5 @@ jobs:
 
       - name: Extract and load
         run: python load.py
-
-      - name: Check row count
-        run: python -c "import sqlite3; print(sqlite3.connect('air_quality.db').execute('SELECT COUNT(*) FROM air_quality').fetchone())"
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: air-quality-db
-          path: air_quality.db
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
