@@ -41,6 +41,8 @@ def load(df):
                 nitrogen_dioxide = EXCLUDED.nitrogen_dioxide,
                 ozone = EXCLUDED.ozone
         """, rows)
+
+    print(f"Loaded {len(rows)} rows")
     conn.close()
 
 
