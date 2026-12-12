@@ -1,7 +1,7 @@
 SELECT
-    substr(time, 1, 10) AS day,
-    ROUND(AVG(pm2_5), 1) AS avg_pm25
+    time::date AS day,
+    ROUND(AVG(pm2_5)::numeric, 1) AS avg_pm25
 FROM air_quality
-WHERE substr(time, 1, 10) < date('now', 'localtime')
+WHERE time::date < (NOW() AT TIME ZONE 'Asia/Bangkok')::date
 GROUP BY day
 ORDER BY day;
